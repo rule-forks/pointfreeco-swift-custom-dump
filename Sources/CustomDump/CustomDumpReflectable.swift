@@ -125,7 +125,7 @@ public protocol CustomDumpReflectable {
 }
 
 extension Mirror {
-  public init(customDumpReflecting subject: Any) {
+  init(customDumpReflecting subject: Any) {
     self = (subject as? any CustomDumpReflectable)?.customDumpMirror ?? Mirror(reflecting: subject)
   }
 }
