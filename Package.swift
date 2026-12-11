@@ -3,51 +3,65 @@
 import PackageDescription
 
 let package = Package(
-  name: "swift-custom-dump",
-  platforms: [
-    .iOS(.v15),
-    .macOS(.v12),
-    .tvOS(.v15),
-    .watchOS(.v9),
-  ],
-  products: [
-    .library(
-      name: "CustomDump",
-      targets: ["CustomDump"]
-    )
-  ],
-  traits: [
-    "FoundationNetworking",
-    .default(enabledTraits: ["FoundationNetworking"]),
-  ],
-  dependencies: [
-    .package(url: "https://github.com/pointfreeco/swift-issue-reporting", from: "2.1.0")
-  ],
-  targets: [
-    .target(
-      name: "CustomDump",
-      dependencies: [
-        .product(name: "IssueReporting", package: "swift-issue-reporting")
-      ]
-    ),
-    .testTarget(
-      name: "CustomDumpTests",
-      dependencies: [
-        "CustomDump",
-        .product(name: "IssueReportingTestSupport", package: "swift-issue-reporting"),
-      ]
-    ),
-  ]
+    name: "pointfreeco-swift-custom-dump",
+    platforms: [
+        .macOS(.v27),
+        .iOS(.v27),
+        .tvOS(.v27),
+        .watchOS(.v27),
+        .visionOS(.v27),
+    ],
+    products: [
+        .library(name: "CustomDump", targets: ["CustomDump"])
+    ],
+    traits: [
+        "FoundationNetworking",
+        .default(enabledTraits: ["FoundationNetworking"]),
+    ],
+    dependencies: [
+        .package(url: "https://github.com/rule-forks/pointfreeco-swift-issue-reporting", branch: "main")
+    ],
+    targets: [
+        .target(
+            name: "CustomDump",
+            dependencies: [
+                .product(name: "IssueReporting", package: "pointfreeco-swift-issue-reporting")
+            ]
+        ),
+        .testTarget(
+            name: "CustomDumpTests",
+            dependencies: [
+                .target(name: "CustomDump"),
+                .product(name: "IssueReportingTestSupport", package: "pointfreeco-swift-issue-reporting"),
+            ]
+        ),
+    ],
+    swiftLanguageModes: [.v6]
 )
 
-for target in package.targets {
-  target.swiftSettings = target.swiftSettings ?? []
-  target.swiftSettings?.append(contentsOf: [
-    .enableUpcomingFeature("ExistentialAny"),
-    .enableUpcomingFeature("ImmutableWeakCaptures"),
-    .enableUpcomingFeature("InferIsolatedConformances"),
-    .enableUpcomingFeature("InternalImportsByDefault"),
-    .enableUpcomingFeature("MemberImportVisibility"),
-    .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
-  ])
+for target in package.targets where ![.system, .binary, .plugin, .macro, .test].contains(target.type) {
+    target.swiftSettings =
+        (target.swiftSettings ?? []) + [
+            .strictMemorySafety(),
+            .enableUpcomingFeature("ExistentialAny"),
+            .enableUpcomingFeature("InternalImportsByDefault"),
+            .enableUpcomingFeature("MemberImportVisibility"),
+            .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+            .enableUpcomingFeature("InferIsolatedConformances"),
+            .enableExperimentalFeature("Lifetimes"),
+            .treatAllWarnings(as: .error),
+            .treatWarning("DeprecatedDeclaration", as: .warning),
+        ]
+}
+
+for target in package.targets where target.type == .test {
+    target.swiftSettings =
+        (target.swiftSettings ?? []) + [
+            .enableUpcomingFeature("ExistentialAny"),
+            .enableUpcomingFeature("ImmutableWeakCaptures"),
+            .enableUpcomingFeature("InferIsolatedConformances"),
+            .enableUpcomingFeature("InternalImportsByDefault"),
+            .enableUpcomingFeature("MemberImportVisibility"),
+            .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+        ]
 }
