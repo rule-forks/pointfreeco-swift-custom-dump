@@ -1,5 +1,3 @@
-import Foundation
-
 public protocol _CustomDiffObject {
     var _customDiffValues: (Any, Any) { get }
     var _customDiffType: Any.Type? { get }
