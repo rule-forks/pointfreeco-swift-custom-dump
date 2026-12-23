@@ -1,5 +1,3 @@
-import Foundation
-
 extension String {
     init?(stringProtocol value: Any) {
         guard let value = value as? any StringProtocol else { return nil }
@@ -12,19 +10,16 @@ extension String {
 
     func indenting(with prefix: String) -> String {
         guard !prefix.isEmpty else { return self }
-        return "\(prefix)\(self.replacingOccurrences(of: "\n", with: "\n\(prefix)"))"
+        var indented = Array(prefix.utf8)
+        for byte in self.utf8 {
+            indented.append(byte)
+            if byte == UInt8(ascii: "\n") { indented.append(contentsOf: prefix.utf8) }
+        }
+        return String(decoding: indented, as: UTF8.self)
     }
 
     func hashCount(isMultiline: Bool) -> Int {
-        let (quote, offset) = isMultiline ? ("\"\"\"", 2) : ("\"", 0)
-        var substring = self[...]
-        var hashCount = 0
-        let pattern = "(\(quote)[#]*)"
-        while let range = substring.range(of: pattern, options: .regularExpression) {
-            let count = substring.distance(from: range.lowerBound, to: range.upperBound) - offset
-            hashCount = max(count, hashCount)
-            substring = substring[range.upperBound...]
-        }
-        return hashCount
+        let (pattern, offset) = isMultiline ? (/"""#*/, 2) : (/"#*/, 0)
+        return self.matches(of: pattern).reduce(0) { max($0, $1.output.utf8.count - offset) }
     }
 }
