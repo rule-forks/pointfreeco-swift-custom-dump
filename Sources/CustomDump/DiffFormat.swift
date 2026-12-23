@@ -227,9 +227,12 @@ public func diff<T>(_ lhs: T, _ rhs: T, format: DiffFormat = .default) -> String
                 unchangedBuffer.removeAll()
             }
 
+            let removedOffsets = Set(difference.removals.map(\.offset))
+            let insertedOffsets = Set(difference.insertions.map(\.offset))
+
             while lhsOffset < lhsChildren.count || rhsOffset < rhsChildren.count {
-                let isRemoval = difference.removals.contains(where: { $0.offset == lhsOffset })
-                let isInsertion = difference.insertions.contains(where: { $0.offset == rhsOffset })
+                let isRemoval = removedOffsets.contains(lhsOffset)
+                let isInsertion = insertedOffsets.contains(rhsOffset)
 
                 if collapseUnchanged,
                     !isRemoval,
