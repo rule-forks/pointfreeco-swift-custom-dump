@@ -1,4 +1,3 @@
-import Foundation
 import IssueReporting
 
 public func expectNoDifference<T: Equatable>(
@@ -31,7 +30,7 @@ public func expectNoDifference<T: Equatable>(
         }
         reportIssue(
             """
-            \(message?.appending(" - ") ?? "")Difference: …
+            \(message.map { $0 + " - " } ?? "")Difference: …
 
             \(difference.indenting(by: 2))
 

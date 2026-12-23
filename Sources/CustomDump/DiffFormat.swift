@@ -1,5 +1,3 @@
-import Foundation
-
 public func diff<T>(_ lhs: T, _ rhs: T, format: DiffFormat = .default) -> String? {
     var tracker = ObjectTracker()
 
@@ -14,7 +12,7 @@ public func diff<T>(_ lhs: T, _ rhs: T, format: DiffFormat = .default) -> String
     ) -> String {
         let rhsName = rhsName ?? lhsName
         guard lhsName != rhsName || !isMirrorEqual(lhs, rhs) else {
-            return _customDump(
+            let dumped = _customDump(
                 lhs,
                 name: rhsName,
                 indent: indent,
@@ -22,8 +20,8 @@ public func diff<T>(_ lhs: T, _ rhs: T, format: DiffFormat = .default) -> String
                 maxDepth: 0,
                 tracker: &tracker
             )
-            .appending(separator)
-            .indenting(with: format.both + " ")
+            return (dumped + separator)
+                .indenting(with: format.both + " ")
         }
 
         let lhsMirror = Mirror(customDumpReflecting: lhs)
@@ -178,8 +176,7 @@ public func diff<T>(_ lhs: T, _ rhs: T, format: DiffFormat = .default) -> String
 
             let name = rhsName.map { "\($0)\(nameSuffix) " } ?? ""
             print(
-                name
-                    .appending(prefix)
+                (name + prefix)
                     .indenting(by: indent)
                     .indenting(with: format.both + " "),
                 to: &out

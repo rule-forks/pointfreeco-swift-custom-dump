@@ -1,4 +1,3 @@
-import Foundation
 import IssueReporting
 
 public func expectDifference<T: Equatable>(
@@ -114,7 +113,7 @@ private func expectDifferenceHelp<T: Equatable>(
         if isExhaustive, original == actual {
             reportIssue(
                 """
-                \(message?.appending(" - ") ?? "")No difference detected after applying changes.
+                \(message.map { $0 + " - " } ?? "")No difference detected after applying changes.
                 """,
                 fileID: fileID,
                 filePath: filePath,
@@ -129,7 +128,7 @@ private func expectDifferenceHelp<T: Equatable>(
     else {
         reportIssue(
             """
-            \(message?.appending(" - ") ?? "")\
+            \(message.map { $0 + " - " } ?? "")\
             ("\(expected)" is not equal to ("\(actual)"), but no difference was detected.
             """,
             fileID: fileID,
@@ -141,7 +140,7 @@ private func expectDifferenceHelp<T: Equatable>(
     }
     reportIssue(
         """
-        \(message?.appending(" - ") ?? "")Difference: …
+        \(message.map { $0 + " - " } ?? "")Difference: …
 
         \(difference.indenting(by: 2))
 

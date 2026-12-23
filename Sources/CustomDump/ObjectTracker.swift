@@ -1,5 +1,3 @@
-internal import Foundation
-
 @discardableResult
 public func customDump<T>(
     _ value: T,
@@ -69,8 +67,7 @@ func _customDump<T, TargetStream>(
     ) where InnerTargetStream: TextOutputStream {
         if InnerT.self is AnyObject.Type, withUnsafeBytes(of: value, { unsafe $0.allSatisfy { $0 == 0 } }) {
             target.write(
-                (name.map { "\($0)\(nameSuffix) " } ?? "")
-                    .appending("(null pointer)")
+                ((name.map { "\($0)\(nameSuffix) " } ?? "") + "(null pointer)")
                     .indenting(by: indent)
             )
             return
@@ -412,7 +409,7 @@ func _customDump<T, TargetStream>(
             }
         }
 
-        target.write((name.map { "\($0)\(nameSuffix) " } ?? "").appending(out).indenting(by: indent))
+        target.write(((name.map { "\($0)\(nameSuffix) " } ?? "") + out).indenting(by: indent))
     }
 
     customDumpHelp(
