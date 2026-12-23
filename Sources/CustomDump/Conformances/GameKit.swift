@@ -26,7 +26,6 @@
             }
         #endif
 
-        @available(iOS 5, macCatalyst 13, macOS 10.8, tvOS 9, *)
         extension GKPlayer.PhotoSize: CustomDumpStringConvertible {
             public var customDumpDescription: String {
                 switch self {
@@ -43,7 +42,6 @@
         }
     #endif
 
-    @available(iOS 5, macCatalyst 13, macOS 10.8, tvOS 9, watchOS 3, *)
     @available(watchOS, unavailable)
     extension GKTurnBasedMatch.Outcome: CustomDumpStringConvertible {
         public var customDumpDescription: String {
@@ -87,7 +85,6 @@
         }
     }
 
-    @available(iOS 5, macCatalyst 13, macOS 10.8, tvOS 9, watchOS 3, *)
     @available(watchOS, unavailable)
     extension GKTurnBasedMatch.Status: CustomDumpStringConvertible {
         public var customDumpDescription: String {
@@ -110,7 +107,6 @@
         }
     }
 
-    @available(iOS 5, macCatalyst 13, macOS 10.8, tvOS 9, watchOS 3, *)
     @available(watchOS, unavailable)
     extension GKTurnBasedParticipant.Status: CustomDumpStringConvertible {
         public var customDumpDescription: String {
