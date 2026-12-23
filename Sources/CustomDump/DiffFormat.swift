@@ -210,7 +210,7 @@ public func diff<T>(_ lhs: T, _ rhs: T, format: DiffFormat = .default) -> String
                             tracker: &tracker
                         )
                         .indenting(with: format.both + " "),
-                        terminator: rhsOffset - 1 == rhsChildren.count - 1 ? "\n" : "\(elementSeparator)\n",
+                        terminator: rhsOffset == rhsChildren.count ? "\n" : "\(elementSeparator)\n",
                         to: &out
                     )
                 } else if areInIncreasingOrder != nil && unchangedBuffer.count == 1
@@ -220,16 +220,19 @@ public func diff<T>(_ lhs: T, _ rhs: T, format: DiffFormat = .default) -> String
                         "… (\(unchangedBuffer.count) unchanged)"
                             .indenting(by: indent + elementIndent)
                             .indenting(with: format.both + " "),
-                        terminator: rhsOffset - 1 == rhsChildren.count - 1 ? "\n" : "\(elementSeparator)\n",
+                        terminator: rhsOffset == rhsChildren.count ? "\n" : "\(elementSeparator)\n",
                         to: &out
                     )
                 }
                 unchangedBuffer.removeAll()
             }
 
+            let removedOffsets = Set(difference.removals.map(\.offset))
+            let insertedOffsets = Set(difference.insertions.map(\.offset))
+
             while lhsOffset < lhsChildren.count || rhsOffset < rhsChildren.count {
-                let isRemoval = difference.removals.contains(where: { $0.offset == lhsOffset })
-                let isInsertion = difference.insertions.contains(where: { $0.offset == rhsOffset })
+                let isRemoval = removedOffsets.contains(lhsOffset)
+                let isInsertion = insertedOffsets.contains(rhsOffset)
 
                 if collapseUnchanged,
                     !isRemoval,
@@ -260,7 +263,7 @@ public func diff<T>(_ lhs: T, _ rhs: T, format: DiffFormat = .default) -> String
                             rhsChild.value,
                             lhsName: lhsChild.label,
                             rhsName: rhsChild.label,
-                            separator: lhsOffset == lhsChildren.count - 1 && rhsOffset == rhsChildren.count - 1
+                            separator: lhsOffset == lhsChildren.indices.last && rhsOffset == rhsChildren.indices.last
                                 ? ""
                                 : elementSeparator,
                             indent: indent + elementIndent,
@@ -285,7 +288,7 @@ public func diff<T>(_ lhs: T, _ rhs: T, format: DiffFormat = .default) -> String
                             tracker: &tracker
                         )
                         .indenting(with: format.first + " "),
-                        terminator: lhsOffset == lhsChildren.count - 1 ? "\n" : "\(elementSeparator)\n",
+                        terminator: lhsOffset == lhsChildren.indices.last ? "\n" : "\(elementSeparator)\n",
                         to: &out
                     )
                     lhsOffset += 1
@@ -303,7 +306,7 @@ public func diff<T>(_ lhs: T, _ rhs: T, format: DiffFormat = .default) -> String
                             tracker: &tracker
                         )
                         .indenting(with: format.second + " "),
-                        terminator: rhsOffset == rhsChildren.count - 1 && unchangedBuffer.isEmpty
+                        terminator: rhsOffset == rhsChildren.indices.last && unchangedBuffer.isEmpty
                             ? "\n"
                             : "\(elementSeparator)\n",
                         to: &out
