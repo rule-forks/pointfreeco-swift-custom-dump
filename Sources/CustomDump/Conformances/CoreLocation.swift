@@ -157,7 +157,6 @@
     }
 
     #if compiler(>=5.9)
-        @available(iOS 7, macOS 10.15, *)
         @available(tvOS, unavailable)
         @available(visionOS, unavailable)
         @available(watchOS, unavailable)
@@ -182,7 +181,6 @@
             }
         }
     #elseif compiler(>=5.3)
-        @available(iOS 7, macOS 10.15, *)
         @available(tvOS, unavailable)
         @available(watchOS, unavailable)
         extension CLProximity: CustomDumpStringConvertible {
@@ -208,7 +206,6 @@
     #endif
 
     #if compiler(>=5.9)
-        @available(iOS 7, macOS 10, *)
         @available(tvOS, unavailable)
         @available(visionOS, unavailable)
         @available(watchOS, unavailable)
@@ -227,7 +224,6 @@
             }
         }
     #else
-        @available(iOS 7, macOS 10, *)
         @available(tvOS, unavailable)
         @available(watchOS, unavailable)
         extension CLRegionState: CustomDumpStringConvertible {
