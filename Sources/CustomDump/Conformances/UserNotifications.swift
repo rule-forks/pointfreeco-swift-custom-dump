@@ -147,6 +147,7 @@
 
     @available(iOS 10, macOS 10.14, tvOS 10, watchOS 3, *)
     extension UNNotificationPresentationOptions: CustomDumpReflectable {
+        @available(*, deprecated)
         public var customDumpMirror: Mirror {
             struct Option: CustomDumpStringConvertible {
                 var rawValue: UNNotificationPresentationOptions

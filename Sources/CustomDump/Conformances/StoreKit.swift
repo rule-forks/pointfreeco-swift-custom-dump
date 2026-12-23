@@ -1,6 +1,7 @@
 #if canImport(StoreKit)
     public import StoreKit
 
+    @available(*, deprecated)
     extension SKPaymentTransactionState: CustomDumpStringConvertible {
         public var customDumpDescription: String {
             switch self {
@@ -26,6 +27,7 @@
     }
 
     @available(iOS 11.2, macCatalyst 13, macOS 10.13.2, tvOS 11.2, watchOS 6.2, *)
+    @available(*, deprecated)
     extension SKProduct.PeriodUnit: CustomDumpStringConvertible {
         public var customDumpDescription: String {
             switch self {
