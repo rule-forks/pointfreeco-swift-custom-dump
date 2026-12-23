@@ -11,7 +11,7 @@ public func expectDifference<T: Equatable>(
     line: UInt = #line,
     column: UInt = #column
 ) {
-    do {
+    do throws(any Swift.Error) {
         let original = try expression()
         try operation?()
         var expected = original
@@ -44,7 +44,7 @@ public func expectDifference<T: Equatable>(
         line: UInt = #line,
         column: UInt = #column
     ) async {
-        do {
+        do throws(any Swift.Error) {
             let original = try expression()
             try await operation()
             var expected = original
@@ -76,7 +76,7 @@ public func expectDifference<T: Equatable>(
         line: UInt = #line,
         column: UInt = #column
     ) async {
-        do {
+        do throws(any Swift.Error) {
             let original = try expression()
             try await operation()
             var expected = original

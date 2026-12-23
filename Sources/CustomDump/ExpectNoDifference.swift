@@ -10,7 +10,7 @@ public func expectNoDifference<T: Equatable>(
     line: UInt = #line,
     column: UInt = #column
 ) {
-    do {
+    do throws(any Swift.Error) {
         let expression1 = try expression1()
         let expression2 = try expression2()
         let message = message()
