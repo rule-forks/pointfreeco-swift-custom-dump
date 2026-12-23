@@ -132,7 +132,7 @@ func _customDump<T, TargetStream>(
                             isRoot: false,
                             maxDepth: maxDepth - 1
                         )
-                        if offset != children.count - 1 {
+                        if offset != children.indices.last {
                             out.write(",")
                         }
                         out.write("\n")
