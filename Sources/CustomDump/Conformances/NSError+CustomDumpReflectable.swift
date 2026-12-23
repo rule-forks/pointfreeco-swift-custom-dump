@@ -3,7 +3,7 @@ public import Foundation
 extension NSError: CustomDumpReflectable {
     public var customDumpMirror: Mirror {
         let swiftError = self as any Swift.Error
-        guard type(of: swiftError) is NSError.Type else {
+        guard type(of: swiftError) is AnyClass, swiftError as AnyObject === self else {
             return Mirror(reflecting: swiftError)
         }
         return Mirror(

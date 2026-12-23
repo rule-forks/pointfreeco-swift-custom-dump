@@ -3,7 +3,7 @@
 
     extension Data: CustomDumpStringConvertible {
         public var customDumpDescription: String {
-            let bytes = Self.numberFormatter.string(from: self.count as NSNumber) ?? "\(self.count)"
+            let bytes = Self.numberFormatter.string(for: self.count) ?? "\(self.count)"
             return "Data(\(bytes) \(self.count == 1 ? "byte" : "bytes"))"
         }
 
