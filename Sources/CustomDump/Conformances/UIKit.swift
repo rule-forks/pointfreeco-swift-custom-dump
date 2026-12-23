@@ -2,7 +2,6 @@
     public import UIKit
 
     #if !os(watchOS)
-        @available(iOS 3.2, macCatalyst 13, tvOS 9, *)
         @available(watchOS, unavailable)
         extension UIGestureRecognizer.State: CustomDumpStringConvertible {
             public var customDumpDescription: String {
@@ -75,7 +74,6 @@
             }
         }
 
-        @available(iOS 2, macCatalyst 13, tvOS 9, *)
         @available(watchOS, unavailable)
         extension UIControl.State: CustomDumpReflectable {
             public var customDumpMirror: Mirror {
