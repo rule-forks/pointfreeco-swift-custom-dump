@@ -1,7 +1,7 @@
 #if canImport(StoreKit)
     public import StoreKit
 
-    @available(*, deprecated)
+    @diagnose(DeprecatedDeclaration, as: ignored, reason: "Apple deprecates it; the upstream still conforms it")
     extension SKPaymentTransactionState: CustomDumpStringConvertible {
         public var customDumpDescription: String {
             switch self {
